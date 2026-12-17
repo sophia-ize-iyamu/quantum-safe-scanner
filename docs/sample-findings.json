@@ -1,0 +1,312 @@
+{
+  "tool": "qsscan",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-17T06:04:37+00:00",
+  "root": "small-shop-app",
+  "files_scanned": 9,
+  "files_skipped": 0,
+  "findings": [
+    {
+      "file": "deploy/nginx.conf",
+      "line": 11,
+      "family": "DH",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "tls-ciphers-dhe",
+      "snippet": "ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;",
+      "replace_with": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+    },
+    {
+      "file": "app/session.js",
+      "line": 5,
+      "family": "ECDH",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "js-ecdh",
+      "snippet": "const ecdh = crypto.createECDH(\"prime256v1\");",
+      "replace_with": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+    },
+    {
+      "file": "deploy/nginx.conf",
+      "line": 10,
+      "family": "ECDH",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "tls-curves",
+      "snippet": "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;",
+      "replace_with": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+    },
+    {
+      "file": "deploy/nginx.conf",
+      "line": 11,
+      "family": "ECDH",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "tls-ciphers-ecdhe",
+      "snippet": "ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;",
+      "replace_with": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+    },
+    {
+      "file": "services/webhooks.go",
+      "line": 23,
+      "family": "ECDH",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "go-ecdh",
+      "snippet": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},",
+      "replace_with": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+    },
+    {
+      "file": "app/payments.py",
+      "line": 11,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "py-rsa-keygen",
+      "snippet": "return rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+      "replace_with": "ML-KEM (FIPS 203) for encryption and key transport; ML-DSA (FIPS 204) for signatures"
+    },
+    {
+      "file": "app/payments.py",
+      "line": 17,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "encryption",
+      "rule": "py-rsa-encrypt",
+      "snippet": "padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None),",
+      "replace_with": "ML-KEM (FIPS 203)"
+    },
+    {
+      "file": "app/session.js",
+      "line": 8,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "js-rsa-keypair",
+      "snippet": "const { privateKey } = crypto.generateKeyPairSync(\"rsa\", { modulusLength: 2048 });",
+      "replace_with": "ML-KEM (FIPS 203) for encryption and key transport; ML-DSA (FIPS 204) for signatures"
+    },
+    {
+      "file": "keys/storefront_public.pem",
+      "line": 1,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "pem-parsed",
+      "snippet": "-----BEGIN PUBLIC KEY----- (RSA 2048-bit public key)",
+      "replace_with": "ML-KEM (FIPS 203) for encryption and key transport; ML-DSA (FIPS 204) for signatures"
+    },
+    {
+      "file": "services/InvoiceSigner.java",
+      "line": 8,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "java-rsa",
+      "snippet": "KeyPairGenerator generator = KeyPairGenerator.getInstance(\"RSA\");",
+      "replace_with": "ML-KEM (FIPS 203) for encryption and key transport; ML-DSA (FIPS 204) for signatures"
+    },
+    {
+      "file": "deploy/nginx.conf",
+      "line": 10,
+      "family": "X25519",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "tls-x25519",
+      "snippet": "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;",
+      "replace_with": "Hybrid X25519MLKEM768 now, then ML-KEM (FIPS 203)"
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 3,
+      "family": "X25519",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "ssh-kex-x25519",
+      "snippet": "KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256",
+      "replace_with": "Hybrid X25519MLKEM768 now, then ML-KEM (FIPS 203)"
+    },
+    {
+      "file": "services/webhooks.go",
+      "line": 23,
+      "family": "X25519",
+      "risk": "quantum-vulnerable",
+      "priority": "P1",
+      "use": "key-establishment",
+      "rule": "go-x25519",
+      "snippet": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},",
+      "replace_with": "Hybrid X25519MLKEM768 now, then ML-KEM (FIPS 203)"
+    },
+    {
+      "file": "app/payments.py",
+      "line": 22,
+      "family": "MD5",
+      "risk": "classically-broken",
+      "priority": "P1",
+      "use": "digest",
+      "rule": "md5",
+      "snippet": "return hashlib.md5(order_id.encode()).hexdigest()",
+      "replace_with": "SHA-256 or SHA-3"
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 4,
+      "family": "ECDSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "ssh-ecdsa",
+      "snippet": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "services/webhooks.go",
+      "line": 13,
+      "family": "ECDSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "go-ecdsa",
+      "snippet": "key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "services/webhooks.go",
+      "line": 18,
+      "family": "ECDSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "go-ecdsa",
+      "snippet": "return ecdsa.SignASN1(rand.Reader, key, digest[:])",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 2,
+      "family": "EdDSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "ssh-eddsa",
+      "snippet": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512",
+      "replace_with": "ML-DSA (FIPS 204)"
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 4,
+      "family": "EdDSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "ssh-eddsa",
+      "snippet": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512",
+      "replace_with": "ML-DSA (FIPS 204)"
+    },
+    {
+      "file": "app/session.js",
+      "line": 11,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "jwt-rsa",
+      "snippet": "return jwt.sign({ sub: userId }, privateKey, { algorithm: \"RS256\", expiresIn: \"1h\" });",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 2,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "ssh-rsa",
+      "snippet": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 4,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "ssh-rsa",
+      "snippet": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "services/InvoiceSigner.java",
+      "line": 11,
+      "family": "RSA",
+      "risk": "quantum-vulnerable",
+      "priority": "P2",
+      "use": "signature",
+      "rule": "java-rsa-sig",
+      "snippet": "Signature signer = Signature.getInstance(\"SHA256withRSA\");",
+      "replace_with": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+    },
+    {
+      "file": "deploy/nginx.conf",
+      "line": 10,
+      "family": "Hybrid post-quantum key exchange",
+      "risk": "quantum-safe",
+      "priority": "OK",
+      "use": "key-establishment",
+      "rule": "pqc-hybrid",
+      "snippet": "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;",
+      "replace_with": ""
+    },
+    {
+      "file": "deploy/sshd_config",
+      "line": 3,
+      "family": "Hybrid post-quantum key exchange",
+      "risk": "quantum-safe",
+      "priority": "OK",
+      "use": "key-establishment",
+      "rule": "pqc-hybrid",
+      "snippet": "KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256",
+      "replace_with": ""
+    },
+    {
+      "file": "services/webhooks.go",
+      "line": 23,
+      "family": "Hybrid post-quantum key exchange",
+      "risk": "quantum-safe",
+      "priority": "OK",
+      "use": "key-establishment",
+      "rule": "pqc-hybrid",
+      "snippet": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},",
+      "replace_with": ""
+    }
+  ],
+  "libraries": [
+    {
+      "library": "jsonwebtoken",
+      "ecosystem": "JavaScript",
+      "file": "package.json",
+      "line": 7,
+      "post_quantum": false
+    },
+    {
+      "library": "cryptography",
+      "ecosystem": "Python",
+      "file": "requirements.txt",
+      "line": 1,
+      "post_quantum": false
+    }
+  ]
+}

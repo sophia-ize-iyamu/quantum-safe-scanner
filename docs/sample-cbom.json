@@ -1,0 +1,403 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:02ebb803-aba6-4059-9a09-7dc5323c82d1",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-17T06:04:37Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qsscan",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "scanned-folder",
+      "name": "small-shop-app"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-dh",
+      "name": "DH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 11,
+            "additionalContext": "ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/session.js",
+            "line": 5,
+            "additionalContext": "const ecdh = crypto.createECDH(\"prime256v1\");"
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 10,
+            "additionalContext": "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;"
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 11,
+            "additionalContext": "ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;"
+          },
+          {
+            "location": "services/webhooks.go",
+            "line": 23,
+            "additionalContext": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "ML-KEM (FIPS 203); in TLS, hybrid X25519MLKEM768"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/payments.py",
+            "line": 11,
+            "additionalContext": "return rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+          },
+          {
+            "location": "app/payments.py",
+            "line": 17,
+            "additionalContext": "padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None),"
+          },
+          {
+            "location": "app/session.js",
+            "line": 8,
+            "additionalContext": "const { privateKey } = crypto.generateKeyPairSync(\"rsa\", { modulusLength: 2048 });"
+          },
+          {
+            "location": "keys/storefront_public.pem",
+            "line": 1,
+            "additionalContext": "-----BEGIN PUBLIC KEY----- (RSA 2048-bit public key)"
+          },
+          {
+            "location": "services/InvoiceSigner.java",
+            "line": 8,
+            "additionalContext": "KeyPairGenerator generator = KeyPairGenerator.getInstance(\"RSA\");"
+          },
+          {
+            "location": "app/session.js",
+            "line": 11,
+            "additionalContext": "return jwt.sign({ sub: userId }, privateKey, { algorithm: \"RS256\", expiresIn: \"1h\" });"
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 2,
+            "additionalContext": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 4,
+            "additionalContext": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"
+          },
+          {
+            "location": "services/InvoiceSigner.java",
+            "line": 11,
+            "additionalContext": "Signature signer = Signature.getInstance(\"SHA256withRSA\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "ML-KEM (FIPS 203) for encryption and key transport; ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 10,
+            "additionalContext": "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;"
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 3,
+            "additionalContext": "KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256"
+          },
+          {
+            "location": "services/webhooks.go",
+            "line": 23,
+            "additionalContext": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "Hybrid X25519MLKEM768 now, then ML-KEM (FIPS 203)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/payments.py",
+            "line": 22,
+            "additionalContext": "return hashlib.md5(order_id.encode()).hexdigest()"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "classically-broken"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "SHA-256 or SHA-3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/sshd_config",
+            "line": 4,
+            "additionalContext": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"
+          },
+          {
+            "location": "services/webhooks.go",
+            "line": 13,
+            "additionalContext": "key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+          },
+          {
+            "location": "services/webhooks.go",
+            "line": 18,
+            "additionalContext": "return ecdsa.SignASN1(rand.Reader, key, digest[:])"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "ML-DSA (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-eddsa",
+      "name": "EdDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/sshd_config",
+            "line": 2,
+            "additionalContext": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 4,
+            "additionalContext": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qsscan:replace-with",
+          "value": "ML-DSA (FIPS 204)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-hybrid-post-quantum-key-exchange",
+      "name": "Hybrid post-quantum key exchange",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 10,
+            "additionalContext": "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;"
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 3,
+            "additionalContext": "KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256"
+          },
+          {
+            "location": "services/webhooks.go",
+            "line": 23,
+            "additionalContext": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:risk",
+          "value": "quantum-safe"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-javascript-jsonwebtoken",
+      "name": "jsonwebtoken",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json",
+            "line": 7
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:ecosystem",
+          "value": "JavaScript"
+        },
+        {
+          "name": "qsscan:post-quantum",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-python-cryptography",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsscan:ecosystem",
+          "value": "Python"
+        },
+        {
+          "name": "qsscan:post-quantum",
+          "value": "false"
+        }
+      ]
+    }
+  ]
+}

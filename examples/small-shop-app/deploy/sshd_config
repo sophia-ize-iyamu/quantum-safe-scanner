@@ -1,0 +1,4 @@
+# SSH settings for the shop's admin server (example config for the scanner).
+HostKeyAlgorithms ssh-ed25519,rsa-sha2-512
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256
+PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512
