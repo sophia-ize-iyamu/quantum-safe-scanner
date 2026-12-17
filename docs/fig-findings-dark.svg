@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="462" viewBox="0 0 900 462" role="img" aria-labelledby="t d">
+<title id="t">Example scan: findings by algorithm and priority</title>
+<desc id="d">RSA: P1 5, P2 4; ECDH: P1 4; X25519: P1 3; DH: P1 1; MD5: P1 1; ECDSA: P2 3; EdDSA: P2 2; Hybrid post-quantum key exchange: OK 3</desc>
+<rect width="900" height="462" fill="#191919"/>
+<text x="24.0" y="36.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#efefef" text-anchor="start">Example scan: findings by algorithm</text>
+<text x="24.0" y="58.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">examples/small-shop-app, 9 files, 26 findings</text>
+<rect x="24" y="76" width="12" height="12" rx="3" fill="#dc3c3d"/>
+<text x="42.0" y="87.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">P1 fix first</text>
+<rect x="156.4" y="76" width="12" height="12" rx="3" fill="#fbb315"/>
+<text x="174.4" y="87.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">P2 plan next</text>
+<rect x="288.8" y="76" width="12" height="12" rx="3" fill="#0aac23"/>
+<text x="306.8" y="87.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">OK quantum-safe</text>
+<line x1="300.0" y1="106" x2="300.0" y2="400" stroke="#474747" stroke-width="1"/>
+<text x="300.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">0</text>
+<line x1="408.0" y1="106" x2="408.0" y2="400" stroke="#303030" stroke-width="1"/>
+<text x="408.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">2</text>
+<line x1="516.0" y1="106" x2="516.0" y2="400" stroke="#303030" stroke-width="1"/>
+<text x="516.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">4</text>
+<line x1="624.0" y1="106" x2="624.0" y2="400" stroke="#303030" stroke-width="1"/>
+<text x="624.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">6</text>
+<line x1="732.0" y1="106" x2="732.0" y2="400" stroke="#303030" stroke-width="1"/>
+<text x="732.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">8</text>
+<line x1="840.0" y1="106" x2="840.0" y2="400" stroke="#303030" stroke-width="1"/>
+<text x="840.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" style="font-variant-numeric: tabular-nums">10</text>
+<text x="570.0" y="444.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Findings</text>
+<text x="286.0" y="135.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">RSA</text>
+<rect x="300.0" y="120.0" width="268.0" height="20" fill="#dc3c3d"/>
+<path d="M570.0,120.0 H782.0 A4,4 0 0 1 786.0,124.0 V136.0 A4,4 0 0 1 782.0,140.0 H570.0 Z" fill="#fbb315"/>
+<text x="794.0" y="135.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">9</text>
+<text x="286.0" y="171.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">ECDH</text>
+<path d="M300.0,156.0 H512.0 A4,4 0 0 1 516.0,160.0 V172.0 A4,4 0 0 1 512.0,176.0 H300.0 Z" fill="#dc3c3d"/>
+<text x="524.0" y="171.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">4</text>
+<text x="286.0" y="207.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">X25519</text>
+<path d="M300.0,192.0 H458.0 A4,4 0 0 1 462.0,196.0 V208.0 A4,4 0 0 1 458.0,212.0 H300.0 Z" fill="#dc3c3d"/>
+<text x="470.0" y="207.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">3</text>
+<text x="286.0" y="243.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">DH</text>
+<path d="M300.0,228.0 H350.0 A4,4 0 0 1 354.0,232.0 V244.0 A4,4 0 0 1 350.0,248.0 H300.0 Z" fill="#dc3c3d"/>
+<text x="362.0" y="243.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">1</text>
+<text x="286.0" y="279.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">MD5</text>
+<path d="M300.0,264.0 H350.0 A4,4 0 0 1 354.0,268.0 V280.0 A4,4 0 0 1 350.0,284.0 H300.0 Z" fill="#dc3c3d"/>
+<text x="362.0" y="279.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">1</text>
+<text x="286.0" y="315.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">ECDSA</text>
+<path d="M300.0,300.0 H458.0 A4,4 0 0 1 462.0,304.0 V316.0 A4,4 0 0 1 458.0,320.0 H300.0 Z" fill="#fbb315"/>
+<text x="470.0" y="315.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">3</text>
+<text x="286.0" y="351.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">EdDSA</text>
+<path d="M300.0,336.0 H404.0 A4,4 0 0 1 408.0,340.0 V352.0 A4,4 0 0 1 404.0,356.0 H300.0 Z" fill="#fbb315"/>
+<text x="416.0" y="351.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">2</text>
+<text x="286.0" y="387.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#efefef" text-anchor="end">Hybrid post-quantum key exchange</text>
+<path d="M300.0,372.0 H458.0 A4,4 0 0 1 462.0,376.0 V388.0 A4,4 0 0 1 458.0,392.0 H300.0 Z" fill="#0aac23"/>
+<text x="470.0" y="387.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">3</text>
+</svg>

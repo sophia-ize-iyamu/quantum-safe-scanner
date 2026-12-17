@@ -9,6 +9,11 @@
 
 I built qsscan to answer a question for small organizations: where does our code rely on cryptography that a quantum computer will break, and what should replace it? Point it at a folder of code and config. You get each finding with its NIST post-quantum replacement, sorted by what to fix first.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fig-flow-dark.svg">
+  <img alt="Code and config go into qsscan. Each finding is sorted into P1 fix first, P2 plan next or OK quantum-safe, then written to a Markdown report, a JSON file and a CycloneDX CBOM." src="docs/fig-flow-light.svg" width="100%">
+</picture>
+
 ## Background
 
 A large enough quantum computer running Shor's algorithm would break today's public-key cryptography, such as RSA and elliptic curves. Key exchange is the urgent part. Traffic recorded today can be decrypted later, once such a machine exists.
@@ -48,7 +53,12 @@ Fix first (P1):
   MD5: 1 -> SHA-256 or SHA-3
 ```
 
-The full report is in [docs/sample-report.md](docs/sample-report.md), and the CBOM is in [docs/sample-cbom.json](docs/sample-cbom.json).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fig-findings-dark.svg">
+  <img alt="Example scan findings by algorithm. RSA 9 (5 fix first, 4 plan next), ECDH 4, X25519 3, DH 1 and MD5 1 are fix first. ECDSA 3 and EdDSA 2 are plan next. Hybrid post-quantum key exchange 3 is already quantum-safe." src="docs/fig-findings-light.svg" width="100%">
+</picture>
+
+The full report is in [docs/sample-report.md](docs/sample-report.md), and the CBOM is in [docs/sample-cbom.json](docs/sample-cbom.json). The chart comes from `docs/sample-findings.json`; rerun `python tools/make_figures.py` after a new scan to redraw it.
 
 I set the shop's TLS and SSH settings to prefer hybrid post-quantum key exchange, so those lines appear as quantum-safe. The classical fallbacks on the same lines are still findings, since a client without the hybrid ends up on them.
 
